@@ -16,3 +16,11 @@
 - **Lazy learner:** a model that only stores the data in `fit` and does the work in `predict`.
 - **Non-parametric:** a model without a fixed number of learned values; kNN keeps the training data.
 - **Hyperparameter:** a setting chosen by us, not learned from the data, such as k.
+
+## Step 2
+- **Manhattan distance:** the sum of the absolute differences between two points.
+- **Broadcasting:** NumPy's way of combining arrays of different shapes without writing loops.
+- **Dot product:** multiply matching values of two rows, then add the results.
+- **Vectorized code:** code that works on whole arrays at once instead of using Python loops.
+- **float64:** a decimal number stored in 8 bytes, with about 16 significant digits.
+- **Clipping:** replacing values beyond a limit with that limit, such as negatives with 0.
