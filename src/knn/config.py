@@ -15,5 +15,11 @@ REPORTS_DIR: Path = PROJECT_ROOT / "reports"
 # One seed for everything random, so results can be reproduced.
 RANDOM_SEED: int = 42
 
+# Share of the rows kept for the final test (Step 8).
+TEST_SIZE: float = 0.2
+
+# Number of cross-validation folds (Steps 10 to 14).
+N_FOLDS: int = 5
+
 # Resolution of saved plots, in dots per inch.
 FIGURE_DPI: int = 150

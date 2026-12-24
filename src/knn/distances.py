@@ -59,5 +59,8 @@ def manhattan(A: np.ndarray, B: np.ndarray) -> np.ndarray:
     """
     A = np.array(A, dtype=np.float64)
     B = np.array(B, dtype=np.float64)
-    diff = A[:, np.newaxis, :] - B  # (n_a, n_b, n_features)
-    return np.sum(np.abs(diff), axis=2)
+    D = np.zeros((A.shape[0], B.shape[0]))
+    # One feature at a time: only 2D arrays, so no huge (n_a, n_b, n_features) array.
+    for feature in range(A.shape[1]):
+        D += np.abs(A[:, feature, np.newaxis] - B[:, feature])
+    return D

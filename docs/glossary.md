@@ -24,3 +24,25 @@
 - **Vectorized code:** code that works on whole arrays at once instead of using Python loops.
 - **float64:** a decimal number stored in 8 bytes, with about 16 significant digits.
 - **Clipping:** replacing values beyond a limit with that limit, such as negatives with 0.
+
+## Steps 3 to 5
+- **`argpartition`:** puts the k smallest values first, without sorting them.
+- **Vote share:** the part of the votes a class receives; our predicted probability.
+- **Distance weighting:** closer neighbors count more.
+- **Regression:** predicting a number instead of a category.
+- **Chunk:** a block of rows handled together to limit memory.
+
+## Steps 6 to 14
+- **Data leakage:** information that would not be available for new data helps the model, so the score is too good.
+- **Stratified split:** a split that keeps the class shares.
+- **Standard scaling:** giving each feature mean 0 and standard deviation 1.
+- **Pipeline:** preprocessing and model as one object, fitted together.
+- **Baseline:** a simple model to compare with.
+- **Cross-validation:** train on some folds, score on the remaining one, and rotate.
+- **Overfitting:** learning noise in the training data, so new data is predicted worse.
+- **Precision:** of the beans predicted as a class, the share that is right.
+- **Recall:** of the beans truly in a class, the share that is found.
+- **Confusion matrix:** counts of true classes against predicted classes.
+- **Bootstrap interval:** a range for a score, from resampling the rows many times.
+- **Out-of-fold prediction:** a prediction for a row made by a model that did not train on it.
+- **KD-tree:** a structure that can skip far points during the search.

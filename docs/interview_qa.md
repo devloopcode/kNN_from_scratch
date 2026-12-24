@@ -29,3 +29,36 @@ Rounding. A squared distance near 0 can come out negative, so I clip at 0 before
 
 **Euclidean or Manhattan?**
 Euclidean squares the differences, so one large difference counts more. I would choose between them with cross-validation.
+
+## Steps 3 to 5
+**Why `argpartition` and not a full sort?**
+I only need the k nearest, so ordering all the other rows is wasted work. I sort the k afterwards.
+
+**How do you break a tied vote?**
+The smallest class in sorted order wins, so the result is always the same.
+
+**What happens with distance weights when a distance is 0?**
+Only the neighbors at distance 0 vote. Otherwise I would divide by zero.
+
+**How do you control memory?**
+I process queries in chunks. In my test, peak memory fell from 482.4 MB to 42.9 MB with the same neighbors.
+
+## Steps 6 to 9
+**Why remove duplicates?**
+The same row in train and test gives kNN the answer at distance 0.
+
+**Why does scaling matter so much for kNN?**
+Distance adds the features together. Here, two area features made up over 99.99% of the squared distance.
+
+## Steps 10 to 14
+**Why macro-F1?**
+The classes are unbalanced, and macro-F1 counts each class equally. I also report precision and recall per class.
+
+**How did you choose k?**
+5-fold cross-validation on the training set. The curve was flat from about 7 to 21, so the exact value mattered little.
+
+**How do you know the final score is honest?**
+Every choice used the training set, and the test set was used once: 0.9309, close to 0.9374 in cross-validation.
+
+**When would you not use kNN?**
+With a very large training set, strict speed limits, or many uninformative features.

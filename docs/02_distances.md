@@ -12,7 +12,7 @@ Each function turns A `(n_a, n_features)` and B `(n_b, n_features)` into a table
 - **Loops:** one pair of rows at a time.
 - **Broadcasting:** `A[:, np.newaxis, :] - B` creates every difference at once, in a 3D array.
 - **Fast formula:** `|a - b|² = |a|² + |b|² - 2(a·b)`. `A @ B.T` gives all the dot products. Negative squared distances are clipped at 0.
-- **Manhattan:** the sum of the absolute differences.
+- **Manhattan:** the sum of the absolute differences, added one feature at a time so no 3D array is needed.
 
 ## Results
 Best of 5 runs, 300 x 1,000 points with 16 features, on my computer:
